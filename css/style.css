@@ -61,3 +61,8 @@ h1, p {
 #equals:hover {
     background: #c96800;
 }
+
+
+footer p {
+    color: #131212;
+}
