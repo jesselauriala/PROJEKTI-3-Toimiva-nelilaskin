@@ -16,6 +16,8 @@ const clearLastBtn = document.querySelector("#removeLast");
 
 let equation = "";
 
+//Lukee käyttäjän laskelman button:eiten value:sta
+// ja tekee siitä stringin
 buttons.forEach(btn => {
     btn.addEventListener("click", (e) => {
         let value = e.target.value;
@@ -28,26 +30,32 @@ equals.addEventListener("click", () => {
     calcEval();
     equation = "";
 });
+
 clearAllBtn.addEventListener("click", () => {
     equation = "0";
     updateEquation();
 });
 
+clearLastBtn.addEventListener("click", () =>{
+    clearLastFromEquation();
+    updateEquation();
+});
+
+//Laskee ja tulostaa laskun
 function calcEval(){
     result.textContent = eval(equation);
-    
-    console.log(eval(equation));
-    console.log(equation);
 }
-
+function checkValidity(){
+    if(equation.includes("."))
+        Math.round(equation);
+}
+//Poistaa viimeisen merkin merkkijonosta
 function clearLastFromEquation(){
     const lastChar = equation.at(-1);
-    equation.forEach(char =>{
+    for(const char of equation)
         if(char === lastChar)
             equation.replace(char, "");
-    });
 }
-
 function updateEquation(){
     result.textContent = equation;
 }
