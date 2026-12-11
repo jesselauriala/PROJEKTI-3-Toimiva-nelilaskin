@@ -48,7 +48,8 @@ h1, p {
 
 #result {
     margin: 0;
-    font-size: 50px;
+    font-size: clamp(24px, 10vw, 50px);
+    overflow-wrap: anywhere;
 }
 
 #equals {
