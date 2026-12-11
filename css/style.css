@@ -1,7 +1,9 @@
+/* Kaikissa elementeissä leveys sisältää myös reunukset ja sisätyhjät. */
 * {
     box-sizing: border-box;
 }
 
+/* Sivun yleiset asettelut ja taustatyyli. */
 body {
     min-height: 100vh;
     margin: 0;
@@ -11,6 +13,7 @@ body {
     font-family: Arial, sans-serif;
 }
 
+/* Laskimen ulompi laatikko. */
 .calculator {
     width: min(320px, calc(100% - 32px));
     padding: 20px;
@@ -19,6 +22,7 @@ body {
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
 }
 
+/* Painikkeiden asettelu neljään tasalevyiseen sarakkeeseen. */
 .buttons {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -26,7 +30,7 @@ body {
     transition: hover 0.5s;
 }
 
-
+/* Kaikkien laskimen painikkeiden perusulkoasu. */
 .buttons button {
     min-height: 56px;
     border: 0;
@@ -37,32 +41,37 @@ body {
     transition: background 0.3s ease, transform 0.2s ease;
 }
 
+/* Painikkeen ulkoasu, kun hiiren osoitin on sen päällä. */
 .buttons button:hover {
     background: #f4f4f4;
     transform: scale(1.05);
 }
 
+/* Otsikon ja kappaleiden tekstiväri. */
 h1, p {
     color: #f1efef;
 }
 
+/* Laskimen tuloksen näyttö. */
 #result {
     margin: 0;
     font-size: clamp(24px, 10vw, 50px);
     overflow-wrap: anywhere;
 }
 
+/* Yhtäsuuruusmerkin painikkeen oma taustaväri ja tekstikoko. */
 #equals {
     border-radius: 8px;
     background: #e97d01;
     font-size: 20px;
 }
 
+/* Yhtäsuuruusmerkin painikkeen hover-väri. */
 #equals:hover {
     background: #c96800;
 }
 
-
+/* Sivun alatunnisteen tekstiväri. */
 footer p {
     color: #131212;
 }
