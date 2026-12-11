@@ -3,8 +3,8 @@ let result = document.querySelector("#result");
 const buttons = document.querySelectorAll('.calc-btn');
 const equals = document.querySelector("#equals");
 
-const clearAll = document.querySelector("#removeAll");
-const clearLast = document.querySelector("#removeLast");
+const clearAllBtn = document.querySelector("#removeAll");
+const clearLastBtn = document.querySelector("#removeLast");
 
 
 // const operators = {
@@ -20,12 +20,17 @@ buttons.forEach(btn => {
     btn.addEventListener("click", (e) => {
         let value = e.target.value;
         equation += value;
+        updateEquation();
     });
 });
 
 equals.addEventListener("click", () => {
     calcEval();
     equation = "";
+});
+clearAllBtn.addEventListener("click", () => {
+    equation = "0";
+    updateEquation();
 });
 
 function calcEval(){
@@ -35,12 +40,7 @@ function calcEval(){
     console.log(equation);
 }
 
-function clearAll(){
-    equation = "";    
-    result.textContent = equation;
-}
-
-function clearLast(){
+function clearLastFromEquation(){
     const lastChar = equation.at(-1);
     equation.forEach(char =>{
         if(char === lastChar)
@@ -48,6 +48,9 @@ function clearLast(){
     });
 }
 
+function updateEquation(){
+    result.textContent = equation;
+}
 
 // function calcEquation(){
 //     let equationArr = equation.split(/([+\-*/])/);
