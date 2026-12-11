@@ -51,10 +51,7 @@ function checkValidity(){
 }
 //Poistaa viimeisen merkin merkkijonosta
 function clearLastFromEquation(){
-    const lastChar = equation.at(-1);
-    for(const char of equation)
-        if(char === lastChar)
-            equation.replace(char, "");
+    equation = equation.slice(0, -1);
 }
 function updateEquation(){
     result.textContent = equation;
